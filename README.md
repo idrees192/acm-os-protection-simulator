@@ -94,12 +94,10 @@ tests.c            automated test suite (10 groups, 187 checks)
 Makefile           build, test, demo, and benchmark targets
 examples/          5 demonstration scripts (01..05)
 sample_output/     recorded script outputs, test_output.txt, and bench.csv
-ui_server.py       zero-dependency local Web UI talking to ./acm
-Topic17_Report.tex APA 7th / HEC LaTeX project report (compile with pdflatex + nust_logo.png)
-Topic17_Report.md  markdown draft of the project report
-Topic17_Slides.md  slide deck content and speaker notes
-build_slides.py    python-pptx generator script for Topic17_Slides.pptx
-nust_logo.png      official NUST emblem used in report and Web UI
+ui_server.py        zero-dependency local Web UI talking to ./acm
+Topic17_Report.tex  APA 7th / HEC LaTeX project report (compile with pdflatex + nust_logo.png)
+Topic17_Slides.pptx presentation slide deck
+nust_logo.png       official NUST emblem used in report and Web UI
 ```
 
 ## Design decisions worth knowing
