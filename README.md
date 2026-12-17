@@ -27,6 +27,20 @@ A user-space simulation of the protection model of Silberschatz, Galvin and Gagn
 4. **Extensions** - script interpreter, 187-check automated test-suite (with a randomised
    ACL-versus-C-list consistency fuzz test) and a benchmark comparing the schemes.
 
+## Screenshots (Interactive Web UI)
+
+### 1. Access Matrix & Domain Switching (Silberschatz Fig. 17.5)
+![Access Matrix & Domain Switching](screenshots/01_access_matrix.png)
+
+### 2. Capability Revocation Lab (4 Textbook Schemes)
+![Capability Revocation Lab](screenshots/02_capability_revocation.png)
+
+### 3. Scripted Demonstration Scenarios (`examples/01..05`)
+![Scripted Demos](screenshots/03_scripted_demos.png)
+
+### 4. Automated Test Suite (187 Checks) & Live Benchmarks
+![Tests and Benchmarks](screenshots/04_tests_benchmarks.png)
+
 ## Requirements
 
 Ubuntu (or WSL/Linux), `gcc` (or any C11 compiler) and `make`. No root access (`sudo`), kernel modules, or external libraries are required.
@@ -86,18 +100,16 @@ Rights: `r w x`, a `*` after a letter adds the right to copy it (`r*`), `o` = ow
 ## Files
 
 ```
-acm.h              data structures and public interfaces
-matrix.c           access matrix, ACL / C-list, copy / owner / control / domain-switching rules
-capsys.c           capabilities + 4 revocation schemes
-main.c             script interpreter and benchmark
-tests.c            automated test suite (10 groups, 187 checks)
-Makefile           build, test, demo, and benchmark targets
-examples/          5 demonstration scripts (01..05)
-sample_output/     recorded script outputs, test_output.txt, and bench.csv
-ui_server.py        zero-dependency local Web UI talking to ./acm
-Topic17_Report.tex  APA 7th / HEC LaTeX project report (compile with pdflatex + nust_logo.png)
-Topic17_Slides.pptx presentation slide deck
-nust_logo.png       official NUST emblem used in report and Web UI
+acm.h               data structures and public interfaces
+matrix.c            access matrix, ACL / C-list, copy / owner / control / domain-switching rules
+capsys.c            capabilities + 4 revocation schemes
+main.c              script interpreter and benchmark
+tests.c             automated test suite (10 groups, 187 checks)
+Makefile            build, test, demo, and benchmark targets
+ui_server.py        zero-dependency local Web UI talking directly to ./acm
+examples/           5 demonstration scripts (01..05)
+sample_output/      recorded script outputs, test_output.txt, and bench.csv
+screenshots/        Web UI screenshots embedded in this README
 ```
 
 ## Design decisions worth knowing

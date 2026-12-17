@@ -134,7 +134,10 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <body>
 <header>
   <div class="brand">
-    <img src="/nust_logo.png" alt="NUST" onerror="this.style.display='none'" />
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="background:rgba(255,255,255,0.14);border-radius:10px;padding:6px;">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      <path d="M9 12l2 2 4-4"></path>
+    </svg>
     <div>
       <h1>Access Matrix, Capabilities &amp; Revocation</h1>
       <p>CS-330 Operating Systems (Topic 17) &bull; Live C11 <code>./acm</code> Engine &bull; NUST NBC</p>
@@ -577,6 +580,14 @@ window.addEventListener('DOMContentLoaded', () => {
   loadFig175();
   loadCapPreset();
   loadDemos();
+  const params = new URLSearchParams(window.location.search);
+  const tab = params.get('tab');
+  if (tab && document.getElementById('tab-' + tab)) {
+    const idxMap = { matrix: 0, caps: 1, demos: 2, tests: 3 };
+    const btns = document.querySelectorAll('.tab');
+    showTab(tab, btns[idxMap[tab] || 0]);
+    if (tab === 'tests') { runTests(); runBench(); }
+  }
 });
 </script>
 </body>
@@ -597,27 +608,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
+        path = self.path.split("?", 1)[0]
+        if path in ("/", "/index.html"):
             data = HTML_PAGE.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
-        elif self.path == "/nust_logo.png":
-            logo_path = os.path.join(ROOT, "nust_logo.png")
-            if os.path.exists(logo_path):
-                with open(logo_path, "rb") as f:
-                    data = f.read()
-                self.send_response(200)
-                self.send_header("Content-Type", "image/png")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
-            else:
-                self.send_response(404)
-                self.end_headers()
-        elif self.path == "/api/demos":
+        elif path == "/api/demos":
             demos = []
             for path in sorted(glob.glob(os.path.join(ROOT, "examples", "*.txt"))):
                 with open(path, "r", encoding="utf-8") as f:
