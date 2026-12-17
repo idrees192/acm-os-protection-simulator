@@ -1,0 +1,42 @@
+# Demo 5 - domain switching (Silberschatz et al., Fig. 17.5)
+domain D1
+domain D2
+domain D3
+domain D4
+object F1
+object F2
+object F3
+object printer
+set D1 F1 r
+set D1 F3 r
+set D2 printer w
+set D3 F2 r
+set D3 F3 x
+set D4 F1 rw
+set D4 F3 rw
+# Domains as objects: grant switch ('s') rights between domains
+set D1 dom:D2 s
+set D2 dom:D3 s
+set D2 dom:D4 s
+set D3 dom:D4 s
+set D4 dom:D1 sc          # D4 can switch to D1 and also controls D1
+show
+# ---- process starts in D1 and switches across domains
+enter D1
+whoami
+access F1 r               # ALLOWED in D1
+access printer w          # DENIED in D1
+switch D3                 # DENIED: D1 has no switch right on dom:D3
+switch D2                 # ALLOWED: D1 -> D2
+whoami
+access printer w          # ALLOWED in D2
+access F1 r               # DENIED: left D1's rights behind
+switch D1                 # DENIED: switching is not symmetric
+switch D3                 # ALLOWED: D2 -> D3
+access F2 r               # ALLOWED in D3
+switch D4                 # ALLOWED: D3 -> D4
+access F1 rw              # ALLOWED in D4
+# ---- revoking a switch right via control
+cremove D4 D1 dom:D2 s    # D4 controls D1 and revokes D1's switch to D2
+switch D1                 # ALLOWED: D4 -> D1
+switch D2                 # DENIED: switch right was revoked

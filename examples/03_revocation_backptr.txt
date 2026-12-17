@@ -1,0 +1,24 @@
+# Demo 3 - revocation with back-pointers: selective, immediate, partial
+domain Alice
+domain Bob
+domain Carol
+object report
+object log
+scheme backptr
+cgrant Alice report rw      # cap#0
+cgrant Bob report rw        # cap#1
+cdelegate 1 Bob Carol r     # cap#2: Bob hands Carol a copy
+cgrant Alice log r          # cap#3
+ccheck 0 Alice rw
+ccheck 2 Carol r
+crevoke report Alice        # selective: only Alice
+ccheck 0 Alice r            # immediately dead
+ccheck 1 Bob rw             # unaffected
+ccheck 2 Carol r            # unaffected (copy made by Bob)
+ccheck 3 Alice r            # other object unaffected
+crevoke report * w          # partial: remove write from everybody
+ccheck 1 Bob r              # read survives
+ccheck 1 Bob w              # write is gone
+crevoke report *            # general: everything, incl. Carol's copy
+ccaps
+crevoke report *            # edge case: revoking twice is harmless

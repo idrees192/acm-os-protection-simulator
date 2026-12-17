@@ -1,0 +1,24 @@
+# Demo 1 - the access matrix, ACL view and C-list view (textbook-style example)
+domain D1
+domain D2
+domain D3
+domain D4
+object F1
+object F2
+object F3
+object printer
+set D1 F1 r
+set D1 F3 r
+set D2 printer w
+set D3 F2 r
+set D3 F3 x
+set D4 F1 rw
+set D4 F3 rw
+show
+acl F1                 # column view: who can touch F1?
+clist D4               # row view:    what can D4 touch?
+check D1 F1 r          # allowed
+check D1 F1 w          # denied: D1 only has read
+check D4 F1 rw         # needs BOTH rights, D4 has both
+check D2 F1 r          # empty cell -> denied
+check D1 F1 rw         # edge case: one of two requested rights missing

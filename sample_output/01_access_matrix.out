@@ -1,0 +1,51 @@
+> domain D1
+  domain D1 = #0
+> domain D2
+  domain D2 = #1
+> domain D3
+  domain D3 = #2
+> domain D4
+  domain D4 = #3
+> object F1
+  object F1 = #4
+> object F2
+  object F2 = #5
+> object F3
+  object F3 = #6
+> object printer
+  object printer = #7
+> set D1 F1 r
+  cell(D1,F1) = r
+> set D1 F3 r
+  cell(D1,F3) = r
+> set D2 printer w
+  cell(D2,printer) = w
+> set D3 F2 r
+  cell(D3,F2) = r
+> set D3 F3 x
+  cell(D3,F3) = x
+> set D4 F1 rw
+  cell(D4,F1) = rw
+> set D4 F3 rw
+  cell(D4,F3) = rw
+> show
+          F1        F2        F3        printer   
+D1        r         .         r         .         
+D2        .         .         .         w         
+D3        .         r         x         .         
+D4        rw        .         rw        .         
+  (both views consistent: yes)
+> acl F1
+ACL(F1): <D1, r> <D4, rw>
+> clist D4
+C-list(D4): <F1, rw> <F3, rw>
+> check D1 F1 r
+  ALLOW   (ACL says yes, C-list says yes)
+> check D1 F1 w
+  DENY   (ACL says no, C-list says no)
+> check D4 F1 rw
+  ALLOW   (ACL says yes, C-list says yes)
+> check D2 F1 r
+  DENY   (ACL says no, C-list says no)
+> check D1 F1 rw
+  DENY   (ACL says no, C-list says no)

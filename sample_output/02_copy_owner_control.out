@@ -1,0 +1,58 @@
+> domain D1
+  domain D1 = #0
+> domain D2
+  domain D2 = #1
+> domain D3
+  domain D3 = #2
+> object F1
+  object F1 = #3
+> object F2
+  object F2 = #4
+> set D1 F1 r*
+  cell(D1,F1) = r*
+> set D1 F2 o
+  cell(D1,F2) = o
+> set D1 dom:D3 c
+  cell(D1,dom:D3) = c
+> set D3 F1 rw
+  cell(D3,F1) = rw
+> show
+          dom:D3    F1        F2        
+D1        c         r*        o         
+D2        .         .         .         
+D3        .         rw        .         
+  (both views consistent: yes)
+> copy D1 D2 F1 r limited
+  ok
+> copy D2 D3 F1 r limited
+  DENIED
+> copy D1 D3 F1 r full
+  ok
+> copy D3 D2 F1 r full
+  ok
+> copy D1 D2 F1 w full
+  DENIED
+> copy D1 D1 F1 r full
+  bad argument
+> acl F1
+ACL(F1): <D1, r*> <D3, r*w> <D2, r*>
+> set D2 F2 w*
+  cell(D2,F2) = w*
+> copy D2 D3 F2 w transfer
+  ok
+> acl F2
+ACL(F2): <D1, o> <D3, w*>
+> ogrant D1 D2 F2 rw
+  ok
+> ogrant D2 D3 F2 r
+  DENIED
+> oremove D1 D2 F2 w
+  ok
+> acl F2
+ACL(F2): <D1, o> <D3, w*> <D2, r>
+> cremove D1 D3 F1 w
+  ok
+> cremove D2 D3 F1 r
+  DENIED
+> clist D3
+C-list(D3): <F1, r*> <F2, w*>

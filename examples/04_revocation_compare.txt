@@ -1,0 +1,39 @@
+# Demo 4 - the same situation under all four schemes
+domain Alice
+domain Bob
+domain Carol
+object file
+# ---------------------------------------------------------------- reacquisition
+scheme reacquire 10
+cgrant Alice file r         # cap#0 (expires at t=10)
+cgrant Bob file r           # cap#1
+crevoke file Alice
+ccheck 0 Alice r            # still ALLOWED: revocation is delayed
+ctick 9
+creacquire 0 Alice          # refused: manager no longer entitles Alice
+creacquire 1 Bob            # Bob renews
+ctick 1
+ccheck 0 Alice r            # expired
+ccheck 1 Bob r              # Bob still fine
+# ---------------------------------------------------------------- indirection
+scheme indirect
+cgrant Alice file r
+cgrant Bob file r
+cdelegate 1 Bob Carol r
+crevoke file Alice          # UNSUPPORTED: one shared table entry
+crevoke file * temp         # disable the entry (temporary revocation)
+ccheck 0 Alice r
+ccheck 2 Carol r
+crestore file               # switch it back on
+ccheck 0 Alice r
+crevoke file *              # permanent
+crestore file               # DENIED
+# ---------------------------------------------------------------- keys
+scheme key
+cgrant Alice file r
+cgrant Bob file r
+crevoke file Bob            # UNSUPPORTED
+crevoke file *              # change the master key
+ccheck 0 Alice r            # stale key
+cgrant Alice file r         # re-grant gets the new key
+ccheck 2 Alice r

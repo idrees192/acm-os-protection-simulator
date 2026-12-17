@@ -1,0 +1,12 @@
+[1] matrix basics
+[2] copy rule  (r* = right to copy r)
+[3] owner rule
+[4] control rule
+[5] domain switching  (switch right 's' on dom:TARGET)
+[6] randomised consistency (20000 random updates vs dense reference)
+[7] scheme: reacquisition (lifetime 10)
+[8] scheme: back-pointers
+[9] scheme: indirection (global table)
+[10] scheme: keys (master key per object)
+
+187 checks passed, 0 failed

@@ -1,0 +1,70 @@
+> domain Alice
+  domain Alice = #0
+> domain Bob
+  domain Bob = #1
+> domain Carol
+  domain Carol = #2
+> object file
+  object file = #3
+> scheme reacquire 10
+  capability system reset, scheme = reacquire
+> cgrant Alice file r
+  cap#0
+> cgrant Bob file r
+  cap#1
+> crevoke file Alice
+  revoked: 1 record(s) changed, 1 touched  (holders keep tokens until they expire!)
+> ccheck 0 Alice r
+  ALLOW  (ok)
+> ctick 9
+  clock = 9
+> creacquire 0 Alice
+  DENIED
+> creacquire 1 Bob
+  ok
+> ctick 1
+  clock = 10
+> ccheck 0 Alice r
+  DENY  (expired)
+> ccheck 1 Bob r
+  ALLOW  (ok)
+> scheme indirect
+  capability system reset, scheme = indirect
+> cgrant Alice file r
+  cap#0
+> cgrant Bob file r
+  cap#1
+> cdelegate 1 Bob Carol r
+  cap#2 (copy)
+> crevoke file Alice
+  UNSUPPORTED by this scheme
+> crevoke file * temp
+  revoked: 1 record(s) changed, 1 touched
+> ccheck 0 Alice r
+  DENY  (indirection entry disabled)
+> ccheck 2 Carol r
+  DENY  (indirection entry disabled)
+> crestore file
+  ok
+> ccheck 0 Alice r
+  ALLOW  (ok)
+> crevoke file *
+  revoked: 1 record(s) changed, 1 touched
+> crestore file
+  DENIED
+> scheme key
+  capability system reset, scheme = key
+> cgrant Alice file r
+  cap#0
+> cgrant Bob file r
+  cap#1
+> crevoke file Bob
+  UNSUPPORTED by this scheme
+> crevoke file *
+  revoked: 1 record(s) changed, 1 touched
+> ccheck 0 Alice r
+  DENY  (stale key)
+> cgrant Alice file r
+  cap#2
+> ccheck 2 Alice r
+  ALLOW  (ok)

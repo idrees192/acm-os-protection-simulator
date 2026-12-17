@@ -1,0 +1,50 @@
+> domain Alice
+  domain Alice = #0
+> domain Bob
+  domain Bob = #1
+> domain Carol
+  domain Carol = #2
+> object report
+  object report = #3
+> object log
+  object log = #4
+> scheme backptr
+  capability system reset, scheme = backptr
+> cgrant Alice report rw
+  cap#0
+> cgrant Bob report rw
+  cap#1
+> cdelegate 1 Bob Carol r
+  cap#2 (copy)
+> cgrant Alice log r
+  cap#3
+> ccheck 0 Alice rw
+  ALLOW  (ok)
+> ccheck 2 Carol r
+  ALLOW  (ok)
+> crevoke report Alice
+  revoked: 1 record(s) changed, 3 touched
+> ccheck 0 Alice r
+  DENY  (revoked (invalidated through back-pointer))
+> ccheck 1 Bob rw
+  ALLOW  (ok)
+> ccheck 2 Carol r
+  ALLOW  (ok)
+> ccheck 3 Alice r
+  ALLOW  (ok)
+> crevoke report * w
+  revoked: 1 record(s) changed, 3 touched
+> ccheck 1 Bob r
+  ALLOW  (ok)
+> ccheck 1 Bob w
+  DENY  (insufficient rights)
+> crevoke report *
+  revoked: 2 record(s) changed, 3 touched
+> ccaps
+capability system [scheme=backptr, clock=0]
+  cap#0   holder=Alice    obj=report   rights=-     parent=-1  revoked (invalidated through back-pointer)
+  cap#1   holder=Bob      obj=report   rights=-     parent=-1  revoked (invalidated through back-pointer)
+  cap#2   holder=Carol    obj=report   rights=-     parent=1   revoked (invalidated through back-pointer)
+  cap#3   holder=Alice    obj=log      rights=r     parent=-1  live
+> crevoke report *
+  revoked: 0 record(s) changed, 3 touched

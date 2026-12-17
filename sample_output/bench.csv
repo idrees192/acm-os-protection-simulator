@@ -1,0 +1,23 @@
+# A: revocation cost per scheme (100 holder domains, n capabilities on ONE object)
+scheme,n_caps,revoke_all_steps,revoke_all_us,revoke_one_steps,check_ns
+reacquire,100,100,0.65,1,3.2
+reacquire,1000,100,0.63,1,3.1
+reacquire,10000,100,0.67,1,3.0
+reacquire,100000,100,0.73,1,3.2
+backptr,100,100,1.10,100,2.5
+backptr,1000,1000,4.15,1000,2.6
+backptr,10000,10000,35.08,10000,2.6
+backptr,100000,100000,358.03,100000,2.5
+indirect,100,1,0.52,-1,3.5
+indirect,1000,1,0.65,-1,3.3
+indirect,10000,1,0.72,-1,3.5
+indirect,100000,1,0.66,-1,3.5
+key,100,1,0.75,-1,3.3
+key,1000,1,0.67,-1,3.2
+key,10000,1,0.52,-1,3.3
+key,100000,1,0.76,-1,3.3
+# B: ACL vs C-list (400 domains, 400 objects, K entries per domain; averages of 100 queries)
+K,cells,who_can_access_obj_ACL,who_can_access_obj_Clist,what_can_dom_access_Clist,what_can_dom_access_ACL
+2,797,1.9,1196.2,2.0,1595.0
+8,3164,7.7,3536.7,8.0,3934.0
+32,12304,30.4,12254.0,30.5,12620.5
